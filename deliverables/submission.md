@@ -155,7 +155,7 @@ await confirmBtn.click();
   }
 }
 ```
-Server enforcement rejects `..`, path separators, shell metacharacters (`&&`, `||`, `;`, `|`, `` ` ``, `$()`), opens files via `execFile`/`Files.readAllLines` without invoking `/bin/sh`, resolves symlinks against the canonical `/var/log/app-sandbox/` prefix, and opens descriptors `O_RDONLY` to eliminate command chaining and disk mutation.
+Server enforcement rejects `..`, path separators, shell metacharacters (`&&`, `||`, `;`, `|`, backticks, `$()`), opens files via `execFile`/`Files.readAllLines` without invoking `/bin/sh`, resolves symlinks against the canonical `/var/log/app-sandbox/` prefix, and opens descriptors `O_RDONLY` to eliminate command chaining and disk mutation.
 
 ## Q14. Systems Scalability: Asynchronous Log Ingestion Topographies for Enterprise Triage
 
