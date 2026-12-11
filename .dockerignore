@@ -1,0 +1,16 @@
+.git/
+.github/
+.ai/
+.agents/
+.agent_memory/
+deliverables/
+automation-java/
+**/target/
+**/node_modules/
+**/dist/
+**/data/
+.env
+.env.*
+*.md
+*.pdf
+*.log

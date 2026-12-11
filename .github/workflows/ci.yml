@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run Backend Tests & JaCoCo Report
+        working-directory: ./backend
+        run: mvn -B clean test
+
+  test-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ./frontend/package-lock.json
+      - name: Install Dependencies
+        working-directory: ./frontend
+        run: npm ci
+      - name: Build, Lint & Test Coverage
+        working-directory: ./frontend
+        run: npm run build && npm run lint && npm run test:coverage
+
+  validate-deliverables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Word Limits & Compile PDF
+        run: |
+          pip install reportlab
+          python3 deliverables/build_submission_pdf.py \
+            --input deliverables/submission.md \
+            --output deliverables/CI_Validation_Check.pdf
+
+  build-containers:
+    needs: [test-backend, test-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker Compose Images
+        run: docker compose build
