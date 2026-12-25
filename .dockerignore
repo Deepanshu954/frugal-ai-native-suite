@@ -1,8 +1,5 @@
 .git/
 .github/
-.ai/
-.agents/
-.agent_memory/
 deliverables/
 automation-java/
 **/target/

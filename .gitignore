@@ -26,15 +26,11 @@ backend/data/
 .DS_Store
 Thumbs.db
 
-# Ephemeral AI Memory, Company Briefs, Compiled PDFs & Local Plugin Symlinks
-.ai/progress/
-.ai/scratch/
-.ai/review/
-.ai/secure/
-.ai/prepare/
+# Tool notes and compiled PDFs
+.ai/
+.agents/
 .agent_memory/
 knowledge_graph.sqlite
-.agents/plugins/
 Assignment 5*.pdf
 deliverables/*.pdf
 
