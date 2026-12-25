@@ -4,7 +4,7 @@ Three hard-to-test web problems, each with a small app that shows the problem an
 
 | Problem | The app | The test |
 | --- | --- | --- |
-| **Race on a canvas:** a button drawn on a canvas only works after a WebSocket message | [`modules/canvas`](backend/src/main/java/com/frugal/testbed/modules/canvas) | Waits for the message, not a fixed time, then hovers, drags and clicks: [`Q1CanvasRaceAutomationTest`](automation-java/src/test/java/com/frugal/automation/Q1CanvasRaceAutomationTest.java) |
+| **Race on a canvas:** a button drawn on a canvas only works after a WebSocket message | [`modules/canvas`](backend/src/main/java/com/frugal/testbed/modules/canvas) | Watches the button's color instead of waiting a fixed time, then hovers, drags and clicks: [`Q1CanvasRaceAutomationTest`](automation-java/src/test/java/com/frugal/automation/Q1CanvasRaceAutomationTest.java) |
 | **Replayed requests:** a signed payment request is sent twice | [`modules/replay`](backend/src/main/java/com/frugal/testbed/modules/replay) | Signs with HMAC-SHA512, sends again and expects `409`: [`Q2CryptographicReplayTest`](automation-java/src/test/java/com/frugal/automation/Q2CryptographicReplayTest.java) |
 | **Closed shadow DOM:** the button is hidden from normal page scripts | [`features/shadow`](frontend/src/features/shadow) | Finds it through Chrome's accessibility tree: [`Q3ShadowDomAccessibilityTest`](automation-java/src/test/java/com/frugal/automation/Q3ShadowDomAccessibilityTest.java) |
 
